@@ -1,0 +1,4 @@
+Contact: mailto:kontakt@codekaefer.de
+Expires: 2027-12-29T23:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://codekaefer.de/.well-known/security.txt
