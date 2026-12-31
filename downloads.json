@@ -1,10 +1,10 @@
 {
-  "codekaefer": "0.33.36",
-  "schulserver": "0.17.36",
-  "commit": "0e44e88f738b346391d4391446f27bdacca9d7d5",
+  "codekaefer": "0.33.37",
+  "schulserver": "0.17.37",
+  "commit": "23d5ebf8c00108697a4e4e0f2c26d3fedf901500",
   "sha256": {
-    "Codekaefer.zip": "4dbf5c7c8706ee2939290e945d824f6459b5ed5344d00b05df91cf236c3c1b14",
-    "Codekaefer-Schulserver.zip": "dc2f74150d2f921201643881d1eca0df5e96bbcfd08cfbb74e301fee73747391"
+    "Codekaefer.zip": "aafcad3669cad47f4cb76d94d4a1babb9dd35aa04739b79a5c8180ce2af5e5ac",
+    "Codekaefer-Schulserver.zip": "658d2853661e1de8e315238fbc0d26eff52f6c3fdc9a87d8fc3215e2cf779de0"
   },
   "material": [
     {
