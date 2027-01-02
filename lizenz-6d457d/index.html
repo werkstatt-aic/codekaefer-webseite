@@ -52,7 +52,7 @@
 </header>
 
 <main>
-  <div class="vorschau"><b>Vorschau – nicht öffentlich.</b> Diese Seite ist nirgends verlinkt und für Suchmaschinen gesperrt. Preise, Umsatzsteuer und Kaufbedingungen sind noch nicht endgültig. Eine „Bestellung“ öffnet nur eine vorbereitete E-Mail an kontakt@codekaefer.de – es wird nichts automatisch berechnet.</div>
+  <div class="vorschau"><b>Vorschau – nicht öffentlich.</b> Diese Seite ist nirgends verlinkt und für Suchmaschinen gesperrt. Preise und Kaufbedingungen sind noch nicht endgültig. Eine „Bestellung“ öffnet nur eine vorbereitete E-Mail an kontakt@codekaefer.de – es wird nichts automatisch berechnet.</div>
 
   <h1>Lizenz für den Codekäfer Schulserver</h1>
   <p>Der Codekäfer selbst und alle Materialien bleiben kostenlos. Für den <b>Schulserver</b> (Klassenzimmer, Lernstand, Prüfungen) braucht eine Schule ab dem 1. Oktober 2027 eine Lizenz – beliebig viele Klassen, Lehrkräfte und Schüler, Updates inklusive. Eine Lizenz gilt für einen Schulserver und läuft immer bis zum 30. September, dem Ende eines Schuljahres.</p>
@@ -73,7 +73,7 @@
     <label class="preis"><input type="radio" name="laufzeit" value="5"><b>5 Schuljahre</b><span class="betrag">299 €</span><span class="klein" data-bis="5"></span></label>
   </div>
   <p class="grau" style="margin-top:10px">Bestellungen ab Juni gelten für das kommende Schuljahr, Bestellungen von Oktober bis Mai für das laufende. Vor dem 1. Oktober 2027 bestellte Lizenzen beginnen am 1. Oktober 2027.</p>
-  <div class="hinweis"><b>Umsatzsteuer:</b> <span id="steuerText">Wird noch geklärt – im Rechnungsbetrag ist sie (Stand Vorschau) nicht ausgewiesen.</span></div>
+  <div class="hinweis"><b>Alle Preise sind Endpreise</b> einschließlich 19 % Umsatzsteuer. Die Rechnung weist die Umsatzsteuer aus.</div>
 
   <h2><span class="nr">3</span>Rechnung</h2>
   <p>Die Rechnung kommt per E-Mail. Viele Schulen lassen an den Schulträger (Stadt, Gemeinde, Landkreis) adressieren – dann bitte hier eintragen.</p>
@@ -131,6 +131,8 @@
     var ende = start.getFullYear() + (start.getMonth() >= 5 ? 1 : 0) + (jahre - 1);
     return ende + '-09-30';
   }
+  function netto(b) { return (Math.round(b / 1.19 * 100) / 100).toFixed(2).replace('.', ','); }
+  function ust(b) { return (Math.round((b - Math.round(b / 1.19 * 100) / 100) * 100) / 100).toFixed(2).replace('.', ','); }
   function deutsch(iso) { var t = iso.split('-'); return t[2] + '.' + t[1] + '.' + t[0]; }
 
   function leseAnfrage(text) {
@@ -171,6 +173,7 @@
       $('zusammen').innerHTML = '<div>' + esc(anfrage.schule) + ', ' + esc(anfrage.ort || '') + '</div>'
         + '<div>Schulserver-Lizenz, ' + j + (j === 1 ? ' Schuljahr' : ' Schuljahre') + ', gültig bis <b>' + deutsch(gueltigBis(j)) + '</b></div>'
         + '<div class="summe">' + PREISE[j] + ' €</div>'
+        + '<div class="grau">darin 19 % Umsatzsteuer: ' + ust(PREISE[j]) + ' € (netto ' + netto(PREISE[j]) + ' €)</div>'
         + '<div class="grau">Zahlung auf Rechnung' + ($('reEmpf').value.trim() ? ' · Rechnung an ' + esc($('reEmpf').value.trim()) : '') + '</div>';
     } else {
       $('zusammen').textContent = 'Bitte zuerst den Anfrage-Code einfügen.';
@@ -189,7 +192,7 @@
       'Ansprechpartner: ' + [a.ansprechpartner, a.email].filter(Boolean).join(', '),
       '',
       'Laufzeit: ' + j + (j === 1 ? ' Schuljahr' : ' Schuljahre') + ', gültig bis ' + gueltigBis(j),
-      'Preis: ' + PREISE[j] + ' €',
+      'Preis: ' + PREISE[j] + ' € (Endpreis, darin 19 % USt ' + ust(PREISE[j]) + ' €, netto ' + netto(PREISE[j]) + ' €)',
       'Zahlung: auf Rechnung',
       'Rechnungsempfänger: ' + ($('reEmpf').value.trim() || a.schule),
       'Rechnungsanschrift: ' + ($('reAdr').value.trim() || 'wie oben'),
