@@ -68,9 +68,9 @@
 
   <h2><span class="nr">2</span>Laufzeit wählen</h2>
   <div class="preise" id="preise">
-    <label class="preis"><input type="radio" name="laufzeit" value="1" checked><b>1 Schuljahr</b><span class="betrag">89 €</span><span class="klein" data-bis="1"></span></label>
-    <label class="preis"><input type="radio" name="laufzeit" value="3"><b>3 Schuljahre</b><span class="betrag">249 €</span><span class="klein" data-bis="3"></span></label>
-    <label class="preis"><input type="radio" name="laufzeit" value="5"><b>5 Schuljahre</b><span class="betrag">399 €</span><span class="klein" data-bis="5"></span></label>
+    <label class="preis"><input type="radio" name="laufzeit" value="1" checked><b>1 Schuljahr</b><span class="betrag">79 €</span><span class="klein" data-bis="1"></span></label>
+    <label class="preis"><input type="radio" name="laufzeit" value="3"><b>3 Schuljahre</b><span class="betrag">199 €</span><span class="klein" data-bis="3"></span></label>
+    <label class="preis"><input type="radio" name="laufzeit" value="5"><b>5 Schuljahre</b><span class="betrag">299 €</span><span class="klein" data-bis="5"></span></label>
   </div>
   <p class="grau" style="margin-top:10px">Bestellungen ab Juni gelten für das kommende Schuljahr, Bestellungen von Oktober bis Mai für das laufende. Vor dem 1. Oktober 2027 bestellte Lizenzen beginnen am 1. Oktober 2027.</p>
   <div class="hinweis"><b>Alle Preise sind Endpreise</b> einschließlich 19 % Umsatzsteuer. Die Rechnung weist die Umsatzsteuer aus.</div>
@@ -120,7 +120,7 @@
 <script>
 (function () {
   'use strict';
-  var PREISE = { 1: 89, 3: 249, 5: 399 };
+  var PREISE = { 1: 79, 3: 199, 5: 299 };
   var FREI_BIS = new Date(2027, 9, 1);          // kostenlos bis 30.09.2027
   var anfrage = null;
   var $ = function (id) { return document.getElementById(id); };
