@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codekäfer Schulserver – Lizenz bestellen (Vorschau)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/stil.css?v=9">
+<style>
+  main { max-width: 820px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { margin: 8px 0 10px; }
+  h2 { margin: 34px 0 12px; font-size: 1.2rem; display: flex; gap: 12px; align-items: center; }
+  .nr { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--led); color: var(--tinte); font-weight: 750; flex: none; }
+  .vorschau { background: #ffd59f; border: 2px solid var(--led-dunkel); border-radius: var(--radius); padding: 12px 16px; margin: 0 0 18px; }
+  .vorschau b { color: #834f0d; }
+  .hinweis { background: var(--petrol-tint); border: 1.5px solid var(--petrol); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; }
+  .hinweis b { color: var(--petrol-tief); }
+  .karte { background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--radius); padding: 18px 20px; }
+  .preise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .preis { background: var(--weiss); border: 2px solid var(--linie); border-radius: var(--radius); padding: 16px 18px; cursor: pointer; display: block; }
+  .preis:has(input:checked) { border-color: var(--petrol); box-shadow: 0 0 0 3px var(--petrol-tint); }
+  .preis input { margin: 0 8px 0 0; }
+  .preis .betrag { display: block; font-size: 2rem; font-weight: 750; margin: 6px 0 2px; color: var(--tinte); }
+  .preis .klein { color: var(--grau); font-size: .92rem; }
+  label.feld { display: block; font-weight: 600; margin: 12px 0 4px; }
+  input[type=text], input[type=email], textarea { width: 100%; font: inherit; padding: 9px 12px; border: 1.5px solid var(--linie); border-radius: 10px; background: #fff; box-sizing: border-box; }
+  textarea { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .daten { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .daten td { padding: 5px 0; vertical-align: top; }
+  .daten td:first-child { color: var(--grau); width: 38%; }
+  .fehler { color: #a01818; font-weight: 600; margin-top: 8px; }
+  .ok { color: var(--gruen); font-weight: 600; margin-top: 8px; }
+  .zusammen { font-size: 1.05rem; }
+  .zusammen .summe { font-size: 1.5rem; font-weight: 750; }
+  .pruefen label { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+  .pruefen input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+  button.knopf { font: inherit; font-weight: 700; cursor: pointer; background: var(--led); }
+  button.knopf:disabled { opacity: .45; cursor: not-allowed; }
+  .zahlart label { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
+  .grau { color: var(--grau); }
+  ol.ablauf li { margin: 6px 0; }
+  @media (max-width: 680px) { .preise, .zwei { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Codekäfer – Startseite"><img src="../img/codekaefer-logo.svg" alt="Codekäfer" width="122" height="38"></a>
+  </div>
+</header>
+
+<main>
+  <div class="vorschau"><b>Vorschau – nicht öffentlich.</b> Diese Seite ist nirgends verlinkt und für Suchmaschinen gesperrt. Preise, Umsatzsteuer und Kaufbedingungen sind noch nicht endgültig. Eine „Bestellung“ öffnet nur eine vorbereitete E-Mail an kontakt@codekaefer.de – es wird nichts automatisch berechnet.</div>
+
+  <h1>Lizenz für den Codekäfer Schulserver</h1>
+  <p>Der Codekäfer selbst und alle Materialien bleiben kostenlos. Für den <b>Schulserver</b> (Klassenzimmer, Lernstand, Prüfungen) braucht eine Schule ab dem 1. Oktober 2027 eine Lizenz – beliebig viele Klassen, Lehrkräfte und Schüler, Updates inklusive. Eine Lizenz gilt für einen Schulserver und läuft immer bis zum 30. September, dem Ende eines Schuljahres.</p>
+
+  <h2><span class="nr">1</span>Lizenzanfrage einfügen</h2>
+  <p>Den Anfrage-Code erstellt der Verwalter in der Lehrer-Oberfläche des Schulservers unter <b>Einstellungen › Lizenz › Lizenzanfrage erstellen</b>. Er enthält Schule, Anschrift, Ansprechpartner und den Schlüssel dieses Schulservers.</p>
+  <textarea id="anfrage" rows="4" placeholder="CKANFRAGE1-…" spellcheck="false"></textarea>
+  <div id="anfrageMeldung"></div>
+  <div class="karte" id="schuleBox" hidden style="margin-top:12px">
+    <b>Aus der Anfrage</b>
+    <table class="daten"><tbody id="schuleDaten"></tbody></table>
+  </div>
+
+  <h2><span class="nr">2</span>Laufzeit wählen</h2>
+  <div class="preise" id="preise">
+    <label class="preis"><input type="radio" name="laufzeit" value="1" checked><b>1 Schuljahr</b><span class="betrag">79 €</span><span class="klein" data-bis="1"></span></label>
+    <label class="preis"><input type="radio" name="laufzeit" value="3"><b>3 Schuljahre</b><span class="betrag">199 €</span><span class="klein" data-bis="3"></span></label>
+    <label class="preis"><input type="radio" name="laufzeit" value="5"><b>5 Schuljahre</b><span class="betrag">299 €</span><span class="klein" data-bis="5"></span></label>
+  </div>
+  <p class="grau" style="margin-top:10px">Bestellungen ab Juni gelten für das kommende Schuljahr, Bestellungen von Oktober bis Mai für das laufende. Vor dem 1. Oktober 2027 bestellte Lizenzen beginnen am 1. Oktober 2027.</p>
+  <div class="hinweis"><b>Umsatzsteuer:</b> <span id="steuerText">Wird noch geklärt – im Rechnungsbetrag ist sie (Stand Vorschau) nicht ausgewiesen.</span></div>
+
+  <h2><span class="nr">3</span>Rechnung</h2>
+  <p>Die Rechnung kommt per E-Mail. Viele Schulen lassen an den Schulträger (Stadt, Gemeinde, Landkreis) adressieren – dann bitte hier eintragen.</p>
+  <label class="feld" for="reEmpf">Rechnungsempfänger (falls nicht die Schule selbst)</label>
+  <input type="text" id="reEmpf" maxlength="160" placeholder="z. B. Stadt Musterstadt, Schulverwaltungsamt">
+  <label class="feld" for="reAdr">Anschrift des Rechnungsempfängers (falls abweichend)</label>
+  <input type="text" id="reAdr" maxlength="200" placeholder="Straße, PLZ Ort">
+  <div class="zwei">
+    <div><label class="feld" for="reMail">Rechnung per E-Mail an</label><input type="email" id="reMail" maxlength="120" placeholder="rechnung@…"></div>
+    <div><label class="feld" for="reZeichen">Bestellnummer / Aktenzeichen der Schule (optional)</label><input type="text" id="reZeichen" maxlength="60"></div>
+  </div>
+  <div class="zahlart karte" style="margin-top:16px">
+    <b>Zahlung</b>
+    <label><input type="radio" name="zahlart" value="rechnung" checked> Auf Rechnung (Überweisung innerhalb von 30 Tagen)</label>
+    <p class="grau" style="margin:4px 0 0">Wer lieber mit Karte oder PayPal zahlt, bekommt dafür einen Zahlungslink in der Rechnungs-E-Mail.</p>
+  </div>
+
+  <h2><span class="nr">4</span>Prüfen und bestellen</h2>
+  <div class="karte zusammen" id="zusammen">Bitte zuerst den Anfrage-Code einfügen.</div>
+  <div class="pruefen">
+    <label><input type="checkbox" id="agb"> <span>Ich habe die <a href="#" onclick="alert('Die Kaufbedingungen werden gerade geschrieben (Vorschau).'); return false;">Kaufbedingungen</a> und die <a href="../nutzungsbedingungen.html" target="_blank">Nutzungsbedingungen</a> gelesen und bestelle für eine Schule bzw. einen Schulträger (nicht als Privatperson).</span></label>
+    <label><input type="checkbox" id="befugt"> <span>Ich bin berechtigt, diese Bestellung für die Schule bzw. den Schulträger aufzugeben.</span></label>
+  </div>
+  <p><button class="knopf" id="bestellen" disabled>Zahlungspflichtig bestellen</button></p>
+  <p class="grau" id="bestellHinweis">In der Vorschau öffnet der Knopf eine fertige E-Mail an kontakt@codekaefer.de.</p>
+
+  <h2>So geht es weiter</h2>
+  <ol class="ablauf">
+    <li>Sie erhalten die Rechnung per E-Mail.</li>
+    <li>Nach Zahlungseingang kommt der <b>Lizenz-Code</b> an den Ansprechpartner.</li>
+    <li>Der Verwalter fügt ihn unter <b>Einstellungen › Lizenz › Lizenz einspielen</b> ein – fertig, ohne Internet.</li>
+  </ol>
+  <p class="grau">Zieht der Schulserver auf einen neuen Rechner um, wird die Lizenz kostenlos neu ausgestellt: einfach eine neue Lizenzanfrage schicken.</p>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <img src="../img/codekaefer-logo-dunkel.svg" alt="Codekäfer" width="110" height="34">
+    <span>© Ulrich Aichler</span>
+    <span><a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var PREISE = { 1: 79, 3: 199, 5: 299 };
+  var FREI_BIS = new Date(2027, 9, 1);          // kostenlos bis 30.09.2027
+  var anfrage = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  function gueltigBis(jahre) {                    // immer bis 30.09.
+    var heute = new Date(), start = heute < FREI_BIS ? FREI_BIS : heute;
+    var ende = start.getFullYear() + (start.getMonth() >= 5 ? 1 : 0) + (jahre - 1);
+    return ende + '-09-30';
+  }
+  function deutsch(iso) { var t = iso.split('-'); return t[2] + '.' + t[1] + '.' + t[0]; }
+
+  function leseAnfrage(text) {
+    var s = text.replace(/\s+/g, '');
+    if (!s) return { leer: true };
+    if (s.indexOf('CKANFRAGE1-') !== 0) return { fehler: 'Das ist kein Anfrage-Code – er beginnt mit „CKANFRAGE1-“.' };
+    try {
+      var b64 = s.slice(11).replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      var roh = atob(b64), bytes = new Uint8Array(roh.length);
+      for (var i = 0; i < roh.length; i++) bytes[i] = roh.charCodeAt(i);
+      var a = JSON.parse(new TextDecoder().decode(bytes));
+      if (!a.schule || !a.server || atob(a.server).length !== 32) throw new Error();
+      return { anfrage: a };
+    } catch (e) { return { fehler: 'Der Anfrage-Code ist unvollständig. Bitte ganz kopieren (eine lange Zeile).' }; }
+  }
+
+  function zeigeAnfrage() {
+    var r = leseAnfrage($('anfrage').value);
+    anfrage = r.anfrage || null;
+    $('anfrageMeldung').innerHTML = r.fehler ? '<div class="fehler">' + esc(r.fehler) + '</div>' : (anfrage ? '<div class="ok">✓ Anfrage gelesen</div>' : '');
+    $('schuleBox').hidden = !anfrage;
+    if (anfrage) {
+      var zeilen = [['Schule', anfrage.schule], ['Anschrift', [anfrage.strasse, [anfrage.plz, anfrage.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ')],
+        ['Ansprechpartner', [anfrage.ansprechpartner, anfrage.email].filter(Boolean).join(', ')], ['Schulserver', 'Version ' + (anfrage.version || '?') + ' · Schlüssel ' + anfrage.server.slice(0, 10) + '…']];
+      $('schuleDaten').innerHTML = zeilen.map(function (z) { return '<tr><td>' + esc(z[0]) + '</td><td>' + esc(z[1] || '–') + '</td></tr>'; }).join('');
+      if (!$('reMail').value && anfrage.email) $('reMail').value = anfrage.email;
+    }
+    aktualisieren();
+  }
+
+  function laufzeit() { return Number(document.querySelector('input[name=laufzeit]:checked').value); }
+
+  function aktualisieren() {
+    document.querySelectorAll('[data-bis]').forEach(function (el) { el.textContent = 'gültig bis ' + deutsch(gueltigBis(Number(el.dataset.bis))); });
+    var j = laufzeit();
+    if (anfrage) {
+      $('zusammen').innerHTML = '<div>' + esc(anfrage.schule) + ', ' + esc(anfrage.ort || '') + '</div>'
+        + '<div>Schulserver-Lizenz, ' + j + (j === 1 ? ' Schuljahr' : ' Schuljahre') + ', gültig bis <b>' + deutsch(gueltigBis(j)) + '</b></div>'
+        + '<div class="summe">' + PREISE[j] + ' €</div>'
+        + '<div class="grau">Zahlung auf Rechnung' + ($('reEmpf').value.trim() ? ' · Rechnung an ' + esc($('reEmpf').value.trim()) : '') + '</div>';
+    } else {
+      $('zusammen').textContent = 'Bitte zuerst den Anfrage-Code einfügen.';
+    }
+    var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('reMail').value.trim());
+    $('bestellen').disabled = !(anfrage && mailOk && $('agb').checked && $('befugt').checked);
+  }
+
+  function bestellen() {
+    var j = laufzeit(), a = anfrage;
+    var text = [
+      'Bestellung Codekäfer-Schulserver-Lizenz (über codekaefer.de)',
+      '',
+      'Schule: ' + a.schule,
+      'Anschrift: ' + [a.strasse, [a.plz, a.ort].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+      'Ansprechpartner: ' + [a.ansprechpartner, a.email].filter(Boolean).join(', '),
+      '',
+      'Laufzeit: ' + j + (j === 1 ? ' Schuljahr' : ' Schuljahre') + ', gültig bis ' + gueltigBis(j),
+      'Preis: ' + PREISE[j] + ' €',
+      'Zahlung: auf Rechnung',
+      'Rechnungsempfänger: ' + ($('reEmpf').value.trim() || a.schule),
+      'Rechnungsanschrift: ' + ($('reAdr').value.trim() || 'wie oben'),
+      'Rechnung per E-Mail an: ' + $('reMail').value.trim(),
+      'Bestellnummer/Aktenzeichen: ' + ($('reZeichen').value.trim() || '–'),
+      '',
+      'Kaufbedingungen und Nutzungsbedingungen akzeptiert, Bestellung für eine Schule/einen Schulträger, berechtigt: ja',
+      '',
+      'Anfrage-Code:',
+      $('anfrage').value.replace(/\s+/g, '')
+    ].join('\n');
+    location.href = 'mailto:kontakt@codekaefer.de?subject=' + encodeURIComponent('Bestellung Schulserver-Lizenz – ' + a.schule)
+      + '&body=' + encodeURIComponent(text);
+  }
+
+  $('anfrage').addEventListener('input', zeigeAnfrage);
+  document.querySelectorAll('input[name=laufzeit]').forEach(function (el) { el.addEventListener('change', aktualisieren); });
+  ['reEmpf', 'reAdr', 'reMail', 'reZeichen', 'agb', 'befugt'].forEach(function (id) { $(id).addEventListener('input', aktualisieren); $(id).addEventListener('change', aktualisieren); });
+  $('bestellen').addEventListener('click', bestellen);
+  aktualisieren();
+})();
+</script>
+</body>
+</html>
